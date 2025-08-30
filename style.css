@@ -1,0 +1,170 @@
+/* Reset and base */
+* { box-sizing: border-box; }
+body {
+  margin: 24px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #f7fbff, #ffffff);
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.page-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+.subtitle {
+  color: #444;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 6px 18px rgba(10,20,40,0.06);
+}
+
+/* Table layout */
+.periodic-table {
+  width: 100%;
+  border-collapse: collapse; /* required by assignment */
+  table-layout: fixed;
+  border: 2px solid #e0e6ef;
+  margin-bottom: 12px;
+}
+
+/* Header group row */
+.periodic-table thead th {
+  padding: 8px;
+  text-align: center;
+  font-weight: 600;
+  background: #f0f4fb;
+  border-bottom: 2px solid #e6eaf6;
+}
+
+/* General empty gap cells */
+.gap { background: transparent; }
+
+/* Element cells */
+.periodic-table td,
+.periodic-table th {
+  vertical-align: top;
+  padding: 6px;
+  border: 1px solid rgba(15,30,60,0.06);
+}
+
+/* Styling for element blocks (consistent size) */
+.periodic-table .element {
+  width: 64px;
+  height: 78px;
+  padding: 6px;
+  text-align: left;
+  vertical-align: top;
+  background: linear-gradient(180deg, #ffffff, #fbfdff);
+  border-radius: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  font-size: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Atomic number small */
+.element .atomic {
+  font-size: 11px;
+  color: #666;
+}
+
+/* Big symbol */
+.element .symbol {
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Element name */
+.element .name {
+  font-size: 11px;
+  color: #333;
+  margin-top: 4px;
+}
+
+/* Hover effect (assignment requires :hover usage) */
+.element:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(12,40,80,0.08);
+  border-color: rgba(20,90,200,0.12);
+}
+
+/* Category colors (subtle) */
+.alkali { background: linear-gradient(180deg,#fff7f0,#fff2ea); border-left: 4px solid #ff9a56; }
+.alkaline { background: linear-gradient(180deg,#f7fff7,#f1fff1); border-left: 4px solid #7ddf7d; }
+.transition { background: linear-gradient(180deg,#f6f7ff,#eef3ff); border-left: 4px solid #9fb8ff; }
+.metalloid { background: linear-gradient(180deg,#fffef6,#fffdf1); border-left: 4px solid #ffd86b; }
+.nonmetal { background: linear-gradient(180deg,#f7fafc,#f7fbfd); border-left: 4px solid #98d1ff; }
+.halogen { background: linear-gradient(180deg,#fff7fb,#fff1f7); border-left: 4px solid #ff9adf; }
+.noble-gas { background: linear-gradient(180deg,#f7fbff,#f5f9ff); border-left: 4px solid #8eaefc; }
+.lanth { background: linear-gradient(180deg,#fff8f6,#fff3f0); border-left: 4px solid #d3b9ff; }
+.acth { background: linear-gradient(180deg,#f9fff8,#f1fff5); border-left: 4px solid #8fd0c6; }
+
+/* Inner nested table for transitions and lanthanides */
+.inner-trans,
+.inner-lanth,
+.inner-acth {
+  width: 100%;
+  border-collapse: collapse;
+}
+.inner-trans td,
+.inner-lanth td,
+.inner-acth td {
+  border: none;
+  padding: 4px;
+  width: 10%;
+}
+
+/* Adjust small squares inside inner tables */
+.inner-trans .element,
+.inner-lanth .element,
+.inner-acth .element {
+  width: 100%;
+  height: 64px;
+  border-radius: 6px;
+  padding: 6px;
+  text-align: center;
+}
+.inner-trans .element .symbol { font-size: 16px; }
+.inner-trans .element .atomic { font-size: 10px; }
+
+/* Lanthanide / Actinide labels */
+.lanth-acth-label {
+  text-align: left;
+  padding: 8px 10px;
+  background: #fcfcfe;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Footer note */
+.note {
+  padding: 10px;
+  font-size: 13px;
+  color: #333;
+  background: #fbfdff;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+/* Responsive: allow scroll on small screens */
+@media (max-width: 880px) {
+  .container { padding: 12px; }
+  .periodic-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .element { display: inline-block; margin-right: 6px; vertical-align: top; }
+  .inner-trans td { width: auto; }
+}
